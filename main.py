@@ -1,7 +1,8 @@
-from ascii import words, HANGMANPICS
+from ascii import words, HANGMANPICS, ascii_art
 import random
 
 
+print(ascii_art)
 print("Welcome to the Hangman Game!")
 word_list = []
 word_selected = random.choice(words)
@@ -22,10 +23,13 @@ while number_of_lifes < 7:
     print(word_list)
     user_guess = input("Guess a letter: ")
     if user_guess in word_selected:
-        for index, guess in enumerate(word_selected):
-            if guess == user_guess:
-                print("Your guess is correct!")
-                word_list[index] = user_guess
+        if user_guess in word_list:
+            print(f"You already provided the '{user_guess}' letter, try a different one!")
+        else:
+            for index, guess in enumerate(word_selected):
+                if guess == user_guess:
+                    print("Your guess is correct!")
+                    word_list[index] = user_guess
     else:
         print("Your guess is incorrect & you lose 1 life")
         print(HANGMANPICS[number_of_lifes])
