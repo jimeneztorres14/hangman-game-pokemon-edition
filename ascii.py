@@ -1,15 +1,29 @@
-words = [
-    "apple", "banana", "cat", "dog", "elephant", "fish", "grape", "hat", "ice", "jungle",
-    "kite", "lion", "moon", "nest", "orange", "pizza", "queen", "rabbit", "sun", "tree",
-    "umbrella", "violin", "whale", "xylophone", "yacht", "zebra", "ant", "book", "cloud", "drum",
-    "egg", "frog", "goat", "house", "ink", "jacket", "key", "lamp", "mouse", "noodle",
-    "ocean", "pencil", "quiet", "ring", "sock", "table", "uniform", "vase", "window", "x-ray",
-    "yard", "zipper", "angel", "brick", "circle", "dance", "eagle", "feather", "gold", "hill",
-    "island", "jewel", "kangaroo", "leaf", "mirror", "net", "owl", "paint", "quilt", "rose",
-    "star", "train", "under", "valley", "water", "xenon", "yogurt", "zeal", "actor", "beach",
-    "camera", "desert", "engine", "forest", "giant", "hammer", "idea", "jungle", "kitchen", "lizard",
-    "magnet", "night", "object", "planet", "quest", "river", "stone", "tower", "unit", "voice"
+pokemon_list = [
+    "bulbasaur","ivysaur","venusaur","charmander","charmeleon","charizard",
+    "squirtle","wartortle","blastoise","caterpie","metapod","butterfree",
+    "weedle","kakuna","beedrill","pidgey","pidgeotto","pidgeot",
+    "rattata","raticate","spearow","fearow","ekans","arbok","pikachu","raichu",
+    "sandshrew","sandslash","nidoran","nidorina","nidoqueen","nidorino","nidoking",
+    "clefairy","clefable","vulpix","ninetales","jigglypuff","wigglytuff",
+    "zubat","golbat","oddish","gloom","vileplume","paras","parasect",
+    "venonat","venomoth","diglett","dugtrio","meowth","persian","psyduck","golduck",
+    "mankey","primeape","growlithe","arcanine","poliwag","poliwhirl","poliwrath",
+    "abra","kadabra","alakazam","machop","machoke","machamp",
+    "bellsprout","weepinbell","victreebel","tentacool","tentacruel",
+    "geodude","graveler","golem","ponyta","rapidash","slowpoke","slowbro",
+    "magnemite","magneton","farfetchd","doduo","dodrio","seel","dewgong",
+    "grimer","muk","shellder","cloyster","gastly","haunter","gengar",
+    "onix","drowzee","hypno","krabby","kingler","voltorb","electrode",
+    "exeggcute","exeggutor","cubone","marowak","hitmonlee","hitmonchan",
+    "lickitung","koffing","weezing","rhyhorn","rhydon","chansey",
+    "tangela","kangaskhan","horsea","seadra","goldeen","seaking",
+    "staryu","starmie","mrmime","scyther","jynx","electabuzz","magmar",
+    "pinsir","tauros","magikarp","gyarados","lapras","ditto","eevee",
+    "vaporeon","jolteon","flareon","porygon","omanyte","omastar","kabuto","kabutops",
+    "aerodactyl","snorlax","articuno","zapdos","moltres","dratini","dragonair","dragonite",
+    "mewtwo","mew"
 ]
+
 
 HANGMANPICS = ['''
   +---+
@@ -54,23 +68,49 @@ HANGMANPICS = ['''
  /    |
       |
 =========''', '''
-  +---+
-  |   |
-  O   |
- /|\  |
- / \  |
-      |
-=========''']
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣶⣶⣿⣿⣿⣿⣿⣶⣶⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣠⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣄⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡄⠀⠀⠀
+⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠙⣿⣿⣿⣿⣿⣆⠀⠀
+⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠿⠿⢿⣧⡀⠀⢠⣿⠟⠛⠛⠿⣿⡆⠀
+⠀⢰⣿⣿⣿⣿⣿⣿⠿⠟⠋⠉⠁⠀⠀⠀⠀⠀⠙⠿⠿⠟⠋⠀⠀⠀⣠⣿⠇⠀
+⠀⢸⣿⣿⡿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣾⠟⠋⠀⠀
+⠀⢸⣿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣤⣴⣾⠿⠛⠉⠀⠀⠀⠀⠀
+⠀⠈⢿⣷⣤⣤⣄⣠⣤⣤⣤⣤⣶⣶⣾⠿⠿⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣦⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣄⠀⠀⠀⠀
+⠀⢸⣿⡛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀
+⠀⠀⢻⣧⠀⠈⠙⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀
+⠀⠀⠈⢿⣧⠀⠀⠀⠀⠀⠀⠉⠙⠛⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀
+⠀⠀⠀⠀⠻⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⠟⠀⣠⣾⠟⠀⠀⠀
+⠀⠀⠀⠀⠀⠈⠻⣷⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⢀⣤⣾⠟⠁⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⠿⣶⣦⣤⣤⣤⣤⣤⣤⣶⡿⠟⠋⠁⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀''']
 
+ascii_art = r"""
+██████╗  ██████╗ ██╗  ██╗███████╗███╗   ███╗ ██████╗ ███╗   ██╗
+██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝████╗ ████║██╔═══██╗████╗  ██║
+██████╔╝██║   ██║█████╔╝ █████╗  ██╔████╔██║██║   ██║██╔██╗ ██║
+██╔═══╝ ██║   ██║██╔═██╗ ██╔══╝  ██║╚██╔╝██║██║   ██║██║╚██╗██║
+██║     ╚██████╔╝██║  ██╗███████╗██║ ╚═╝ ██║╚██████╔╝██║ ╚████║
+╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
 
-ascii_art = """
- ██░ ██  ▄▄▄       ███▄    █   ▄████  ███▄ ▄███▓ ▄▄▄       ███▄    █ 
-▓██░ ██▒▒████▄     ██ ▀█   █  ██▒ ▀█▒▓██▒▀█▀ ██▒▒████▄     ██ ▀█   █ 
-▒██▀▀██░▒██  ▀█▄  ▓██  ▀█ ██▒▒██░▄▄▄░▓██    ▓██░▒██  ▀█▄  ▓██  ▀█ ██▒
-░▓█ ░██ ░██▄▄▄▄██ ▓██▒  ▐▌██▒░▓█  ██▓▒██    ▒██ ░██▄▄▄▄██ ▓██▒  ▐▌██▒
-░▓█▒░██▓ ▓█   ▓██▒▒██░   ▓██░░▒▓███▀▒▒██▒   ░██▒ ▓█   ▓██▒▒██░   ▓██░
- ▒ ░░▒░▒ ▒▒   ▓▒█░░ ▒░   ▒ ▒  ░▒   ▒ ░ ▒░   ░  ░ ▒▒   ▓▒█░░ ▒░   ▒ ▒ 
- ▒ ░▒░ ░  ▒   ▒▒ ░░ ░░   ░ ▒░  ░   ░ ░  ░      ░  ▒   ▒▒ ░░ ░░   ░ ▒░
- ░  ░░ ░  ░   ▒      ░   ░ ░ ░ ░   ░ ░      ░     ░   ▒      ░   ░ ░ 
- ░  ░  ░      ░  ░         ░       ░        ░         ░  ░         ░ 
+  🎮 Welcome to POKÉMON HANGMAN 🎮
+ Guess the Pokémon before it escapes!
+"""
+pokemon_captured = r"""
+⬜⬜⬜⬜⬜⬛⬛⬛⬛⬜⬜⬜⬜⬜
+⬜⬜⬜⬛⬛🟥🟥🟥🟥🟥⬛⬜⬜⬜
+⬜⬜⬛🟥🟥🟥🟥🟥🟥🟥🟥⬛⬜⬜
+⬜⬛🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥⬛⬜
+⬜⬛🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥⬛⬜
+⬛🟥🟥🟥🟥🟥⬛⬛🟥🟥🟥🟥🟥⬛
+⬛🟥🟥🟥🟥⬛⬜⬜⬛🟥🟥🟥🟥⬛
+⬛⬛⬛⬛⬛⬛⬜⬜⬛⬛⬛⬛⬛⬛
+⬛⬜⬜⬜⬜⬜⬛⬛⬜⬜⬜⬜⬜⬛
+⬜⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬛⬜
+⬜⬛⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬛⬜
+⬜⬜⬛⬜⬜⬜⬜⬜⬜⬜⬜⬛⬜⬜
+⬜⬜⬜⬛⬛⬜⬜⬜⬜⬛⬛⬜⬜⬜
+⬜⬜⬜⬜⬜⬛⬛⬛⬛⬜⬜⬜⬜⬜
 """
